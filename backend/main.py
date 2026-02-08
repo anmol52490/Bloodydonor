@@ -18,6 +18,8 @@ load_dotenv()
 # --- CONFIGURATION ---
 MONGODB_URI = os.getenv("MONGODB_URI", "")
 MONGODB_DB = os.getenv("MONGODB_DB", "bbms")
+Admin_user = os.getenv("Bloddy_Donor_Admin")
+Admin_pass = os.getenv("Bloddy_Donor_Pass")
 SECRET_KEY = os.getenv("SECRET_KEY", "supersecretkey") # Change this in production
 ALGORITHM = "HS256"
 
@@ -122,17 +124,26 @@ async def get_current_user_role(token: str):
 # --- STARTUP EVENT ---
 @app.on_event("startup")
 async def startup_db_client():
-    """Create default Admin user if not exists"""
+    """Create default Admin user from ENV if not exists"""
     if db is not None:
-        existing_admin = await db.users.find_one({"username": "admin"})
+        # 1. Check if the ENV variables are actually loaded
+        if not Admin_user or not Admin_pass:
+            print("Warning: Admin ENV variables not set. Skipping admin creation.")
+            return
+
+        # 2. Check for the SPECIFIC username from your .env file
+        existing_admin = await db.users.find_one({"username": Admin_user})
+        
         if not existing_admin:
-            print("Creating default admin user...")
+            print(f"Creating default admin user: {Admin_user}...")
             admin_user = {
-                "username": "admin",
-                "password": get_password_hash("admin123"), # Default Password
+                "username": Admin_user,
+                "password": get_password_hash(Admin_pass), 
                 "role": "admin"
             }
             await db.users.insert_one(admin_user)
+        else:
+            print(f"Admin user '{Admin_user}' already exists. Skipping creation.")
 
 # --- AUTH ROUTES ---
 
