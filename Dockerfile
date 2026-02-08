@@ -1,5 +1,5 @@
 # Use Python 3.9 Slim version (Lightweight)
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 # Set the working directory inside the container
 WORKDIR /app
