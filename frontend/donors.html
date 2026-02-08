@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate Blood</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <h2>Blood Bank Management</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="donors.html">Donate</a> <a href="inventory.html">Inventory</a>
+    <a href="requests.html">Requests</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+
+  <div class="page-container">
+    <h2>Blood Donation Center</h2>
+
+    <div id="user-section" class="card form-card" style="display:none;">
+      <h3>I want to Donate</h3>
+      <form id="donationForm">
+        <input type="text" id="d-name" placeholder="Your Name" required>
+        <input type="number" id="d-age" placeholder="Age" required>
+        <select id="d-group" required>
+            <option value="">Blood Group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+        </select>
+        <input type="date" id="d-date" required>
+        <button type="submit">Register to Donate</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Donation Schedule</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Donor Name</th>
+            <th>Blood Group</th>
+            <th>Status</th>
+            <th class="admin-only" style="display:none;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="donations-table-body">
+          </tbody>
+      </table>
+    </div>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

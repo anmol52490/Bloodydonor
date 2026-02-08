@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Blood Bank</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h2>Blood Bank Management</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="donors.html">Donors</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="requests.html">Requests</a>
+    <a href="index.html">Logout</a>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard">
+    <div class="card">
+      <h3>Total Donors</h3>
+      <p id="totalDonors">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Available Blood Units</h3>
+      <p id="totalUnits">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Low Stock</h3>
+      <p id="lowStock">None</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending Requests</h3>
+      <p id="pendingRequests">0</p>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

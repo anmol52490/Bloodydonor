@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reports</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h2>Blood Bank Management</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="donors.html">Donors</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="requests.html">Requests</a>
+    <a href="reports.html">Reports</a>
+    <a href="index.html">Logout</a>
+  </div>
+
+  <!-- Page Content -->
+  <div class="page-container">
+
+    <h2>Reports & Statistics</h2>
+
+    <!-- Summary Cards -->
+    <div class="dashboard">
+      <div class="card">
+        <h3>Total Donors</h3>
+        <p id="reportTotalDonors">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Blood Units</h3>
+        <p id="reportTotalUnits">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Requests Completed</h3>
+        <p id="reportRequestsCompleted">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Pending Requests</h3>
+        <p id="reportPendingRequests">0</p>
+      </div>
+    </div>
+
+    <!-- Report Table -->
+    <div class="card">
+      <h3>Blood Group Summary</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Total Units</th>
+            <th>Issued Units</th>
+            <th>Remaining Units</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="js/reports.js"></script>
+</body>
+</html>
